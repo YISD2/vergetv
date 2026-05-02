@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VergeTV® Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="tv-engine">
+        <img id="user-logo-overlay" src="" class="pos-top-right" style="display:none;">
+        <video id="videoA" class="active-video" autoplay></video>
+        <video id="videoB" class="hidden-video" autoplay></video>
+    </div>
+
+    <div id="blur-layer"></div>
+
+    <div id="ui-wrapper">
+        <header>
+            <div class="logo">VergeTV®</div>
+            <nav>
+                <span onclick="showPage('settings')">Settings</span>
+                <span onclick="showPage('dashboard')">Home</span>
+                <span id="return-btn" onclick="hideUI()">Back to Video</span>
+            </nav>
+        </header>
+
+        <main id="dashboard-page">
+            <section class="category">
+                <h2>Pre-Made Playlists</h2>
+                <div class="playlist-row">
+                    <div class="playlist-card" onclick="openPlaylist('Rock Essentials')">Rock Essentials</div>
+                    <div class="playlist-card" onclick="openPlaylist('Chill Hits')">Chill Hits</div>
+                </div>
+            </section>
+        </main>
+
+        <section id="settings-page" style="display:none;">
+            <div class="settings-container">
+                <h1>Brand Settings</h1>
+                <div class="setting-item">
+                    <label>Upload Channel Logo:</label>
+                    <input type="file" id="logo-upload" accept="image/*" onchange="handleLogoUpload(event)">
+                    <button onclick="deleteLogo()" class="btn-delete">Delete</button>
+                </div>
+                <div class="setting-item">
+                    <label>Logo Placement:</label>
+                    <select onchange="updateLogoPosition(this.value)">
+                        <option value="top-right">Top Right</option>
+                        <option value="top-left">Top Left</option>
+                    </select>
+                </div>
+                <button class="btn-action" onclick="showPage('dashboard')">Save & Exit</button>
+            </div>
+        </section>
+
+        <div id="playlistModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closePopup()">&times;</span>
+                <div class="playlist-grid">
+                    <div class="playlist-left">
+                        <div class="playlist-img-placeholder">Playlist Image</div>
+                        <ul class="track-list" id="track-list-display"></ul>
+                    </div>
+                    <div class="playlist-right">
+                        <h1 id="modalTitle"></h1>
+                        <button class="btn-action" onclick="startTV()">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>© 2026 Verge TV for Business all rights reserved.</footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
